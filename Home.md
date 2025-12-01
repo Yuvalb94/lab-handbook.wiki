@@ -1,1 +1,1 @@
-Welcome to the lab-handbook wiki!
+# Welcome to the lab-handbook wiki!
