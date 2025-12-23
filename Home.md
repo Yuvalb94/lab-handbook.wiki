@@ -1,7 +1,28 @@
 # Acoustic Chambers Environment Control Guide
 
 Welcome to the NeuralSyntaxLab !
-This guide will give you a brief of how the experiment rooms environmental conditions are managed.
+This guide will give you a brief on how we control the environmental conditions within our experiment rooms.
+
+In our experiments birds are housed in acoustic chambers. These chambers include wide spectrum LEDs to mimmick sun light and a fan system to circulate fresh air in the chamber. Seasonal birds, like the canaries we study, are sensitive to the daily cycle of light and dark, the photoperiod, and to its changes as days grow longer in spring and grow shorter in autumn. To mimmick this in the acoustic chambers, we created the environment control and monitoring setup described in this repository. This setup, called *environmental system* and sketched in figure 1, controls the light switch in up to 8 acoustic chambers, monitors the light level, humidity, and temperature in a sentinel chamber, and monitors the weight of up to 8 birds using [in-house built scales](https://github.com/NeuralSyntaxLab/acoustic_chamber_environment_control/blob/scale_system_yc_version/scale_system_documentation/scale_design.md).
+## System overview
+Figure 2 shows the *environmental system*'s functional overview. The system is controlled by a python script running on a Raspberry Pi computer. [This script](https://github.com/NeuralSyntaxLab/acoustic_chamber_environment_control/blob/main/arduino_main.py) communicates with an Arduino microcontroller, which controls light switches, reads sensor data, and sends information back to the Raspberri Pi. 
+
+The Raspberry Pi script:
+ * Determines when lights should be turned on/off according to user-defined photoperiod regimes (detailed in [Operations](https://github.com/NeuralSyntaxLab/acoustic_chamber_environment_control/blob/scale_system_yc_version/README.md#operations)) and sends on/off commands to the Arduino.
+ * Receives a sentinel chamber's temprature, humidity, and light sensor data from the Arduino and stores it and in .csv files.
+ * Receives weight data of birds that are being monitored from the arduino and stores it (also in .csv files).
+ * Store data locally and on the [storWIS drive](https://github.com/NeuralSyntaxLab/lab-handbook/wiki/Lab-Operations-and-Procedures#storwis) and/or send the data to the experimenter via Slack or Email.
+
+Our environmental system allows flexibility in determining the photoperiod and its changes across days. Each  *environmental system* is given its unique ID. This allowes running experiments in different light cycles, or experiments on more than 8 acoustic chambers .
+
+<figure>
+<img src = "https://github.com/user-attachments/assets/3f617a45-ea5e-4f6d-8036-1d348ed8e47e" width = "1000" height = "850"> <br>
+<figcaption> Figure 1: The environmental system setup </figcaption>
+</figure>
+
+
+
+
 
 ### General environmental control system for longitudinal experiments
 
