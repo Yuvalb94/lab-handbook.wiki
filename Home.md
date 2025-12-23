@@ -18,7 +18,11 @@ In our experiments, birds are housed in acoustic chambers. These chambers includ
 5. The perch-scale system
 
 ## Setup overview
-In the lab, we have two experiment rooms: The `Big Recording Room` and the `Small Recording Room`.
+In the lab, we have two experiment rooms: The `Big recording room` and the `Small recording room`. The `Big recording room` features 21 acoustic chambers, divided into three rows, each controlled by one `environmental system` (a set of Raspberri Pi + Arduino). The `Small recording room` features 12 additional acoustic chambers, divided into `The hive` section - 9 boxes in a 3 by 3 formation, and the `EPhys` (Electro-Physiology) section - 3 boxes stacked on top of each other, designated for birds involved in neuro-physiological experiments. Each of these is controlled by one `environmental system` (the first is specialized to handle the light cycle in 9 boxes instead of 8). 
+Thus, we have **five** `environmental systems`, each is given its own unique name: `Top Row`, `Middle Row` and `Bottom Row` in the big room, and `The Hive` and `EPhys` in the small room. The control unit of each system is stationed on the communication rack next to the computer that controls the sound recording, from which cables are spread to each one of the acoustic chambers for light control and data acquisition. 
+### The control unit
+
+ 
 The system is controlled by a python script running on a Raspberry Pi computer, which is communicating with an Arduino microcontroller that controls light switches, reads sensor data, and sends information back to the Raspberri Pi. 
 
 The Raspberry Pi script:
