@@ -35,6 +35,14 @@ These minicomputers can be operated by simply connecting them to a screen, keybo
 
 <img width="82" height="60" alt="image" src="https://github.com/user-attachments/assets/67171396-434b-472f-816b-1adfa12d0598" />
 
+Look for this icon on the desktop and double-click on it. A menu should open:
+
+<img width="905" height="672" alt="image" src="https://github.com/user-attachments/assets/2116c7ea-ea2b-4660-a167-4af91e5bf47d" />
+
+This menu shows a list of computers already-configured for remote control. Find the name of the control unit you wish to open (e.g `Bottom Row Raspi`) and double-click on it.
+
+\* The password should be inserted automatically but if its not use the username `cohenlab` and the password `S0ngCanar1352024!`.
+
 The system is controlled by a Python script running on a Raspberry Pi computer, which is communicating with an Arduino microcontroller that controls light switches, reads sensor data, and sends information back to the Raspberry Pi. 
 
 The Raspberry Pi script:
