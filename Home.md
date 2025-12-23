@@ -53,14 +53,16 @@ All system operations are controlled by a Python script called `control_main.py`
 * Send sensor or weight reports to the lab's Slack channel `monitor alerts` upon user-defined configurations. 
 
 ### Controlling the light cycle
-The `control_main.py` script enables several options for controlling the light cycle:
+The light status in each `environmental system` is handled by a *Trigger Relay Module* - a small, blue device fixed to the side of each acoustic chamber. This module overpasses the manual light switch next to it, allowing us to control the light status by sending a on/off signal. This signal is sent via the Arduino, according to the user-defined instructions embedded in the `control_main.py` script. This way, you can edit the configuration file and determine the light cycle.
+
+The configuration file (`config_file.yaml`) enables several options for controlling the light cycle:
 * By specifically defining "sunrise" and "sunset" times ('HH:MM' format) for turning the lights on and off accordingly.
 * By defining a stable date, the system will fix the light cycle to the sunrise and sunset times in our location on the desired date (data taken from the `astral` and `datetime` python packages).
 * Additional days/hours offset - define +/- offsets to deviate from the defined stable date and the system will fix the light cycle to that date + the defined offset. 
 
 Making these changes to the light cycle in one environmental system requires a small adjustment to the configuration file. 
-To find this configuration file:
-* Access the desired unit.
+To find it:
+* Access the desired control unit (Raspberry Pi).
 * Close the terminal currently running `startup_script.sh`. The other terminal should be closed as well.
 * Open the `acoustic_chambers_environment_control` folder on the desktop.
 * Open `config_files` -> `config_file_1.yaml`
