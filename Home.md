@@ -13,9 +13,10 @@ In our experiments, birds are housed in acoustic chambers. These chambers includ
 ## Table of contents
 1. Overview
 2. How to access each Raspberry Pi
-3. How to control the light cycle
-4. The sensor box
-5. The perch-scale system
+3. System operations:
+* Controlling the light cycle
+* The sensor box
+* The perch-scale system
 
 ## Setup overview
 In the lab, we have two experiment rooms: The `Big recording room` and the `Small recording room`. The `Big recording room` features 21 acoustic chambers, divided into three rows, each controlled by one `environmental system` (a set of Raspberry Pi + Arduino). The `Small recording room` features 12 additional acoustic chambers, divided into `The hive` section - 9 boxes in a 3 by 3 formation, and the `EPhys` (Electro-Physiology) section - 3 boxes stacked on top of each other, designated for birds involved in neuro-physiological experiments. Each of these is controlled by one `environmental system` (the first is specialized to handle the light cycle in 9 boxes instead of 8). 
@@ -43,18 +44,29 @@ This menu shows a list of computers already-configured for remote control. Find 
 
 \* The password should be inserted automatically but if its not use the username `cohenlab` and the password `S0ngCanar1352024!`.
 
-The system is controlled by a Python script running on a Raspberry Pi computer, which is communicating with an Arduino microcontroller that controls light switches, reads sensor data, and sends information back to the Raspberry Pi. 
+## System Operations
+All system operations are controlled by a Python script called `control_main.py` running on the Raspberry Pi minicomputer. This script:
+* Determines when lights should be turned on/off according to user-defined photoperiod regimes, and sends on/off commands to the relay module switches on each acoustic chamber via the Arduino.
+* Sends progress messages to the user every minute.
+* Receives a sentinel chamber's temperature, humidity, and light sensor data from the Arduino and saves it locally as `.csv` files.
+* Receives weight data of birds that are being monitored using the perch-scale system via the Arduino and saves it locally as a `.csv` file per bird.
+* Send sensor or weight reports to the lab's Slack channel `monitor alerts` upon user-defined configurations. 
 
-The Raspberry Pi script:
- * Determines when lights should be turned on/off according to user-defined photoperiod regimes (detailed in [Operations](https://github.com/NeuralSyntaxLab/acoustic_chamber_environment_control/blob/scale_system_yc_version/README.md#operations)) and sends on/off commands to the Arduino.
- * Receives a sentinel chamber's temprature, humidity, and light sensor data from the Arduino and stores it and in .csv files.
- * Receives weight data of birds that are being monitored from the arduino and stores it (also in .csv files).
- * Store data locally and on the [storWIS drive](https://github.com/NeuralSyntaxLab/lab-handbook/wiki/Lab-Operations-and-Procedures#storwis) and/or send the data to the experimenter via Slack or Email.
+### Controlling the light cycle
+The `control_main.py` script enables several options for controlling the light cycle:
+* By specifically defining "sunrise" and "sunset" times ('HH:MM' format) for turning the lights on and off accordingly.
+* By defining a stable date, the system will fix the light cycle to the sunrise and sunset times in our location on the desired date (data taken from the `astral` and `datetime` python packages).
+* Additional days/hours offset - define +/- offsets to deviate from the defined stable date and the system will fix the light cycle to that date + the defined offset. 
 
-Our environmental system allows flexibility in determining the photoperiod and its changes across days. Each  *environmental system* is given its unique ID. This allowes running experiments in different light cycles, or experiments on more than 8 acoustic chambers.
-
-
-
+Making these changes to the light cycle in one environmental system requires a small adjustment to the configuration file. 
+To find this configuration file:
+* Access the desired unit.
+* Close the terminal currently running `startup_script.sh`. The other terminal should be closed as well.
+* Open the `acoustic_chambers_environment_control` folder on the desktop.
+* Open `config_files` -> `config_file_1.yaml`
+* Follow the instructions on this [guide](https://github.com/NeuralSyntaxLab/acoustic_chamber_environment_control/blob/scale_system_add/README.md#the-light-cycle-only-operation-mode). 
+\* For simply changing the light cycle in an already-running setup, ignore step 1 (Load Arduino microcontroller...).
+\* It is recommended to first read the [config file user manual](https://github.com/NeuralSyntaxLab/acoustic_chamber_environment_control/blob/scale_system_add/config_files/How%20to%20use%20the%20config%20file.md) for better understanding.
 
 
 ### General environmental control system for longitudinal experiments
