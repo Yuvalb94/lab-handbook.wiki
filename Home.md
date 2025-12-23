@@ -10,20 +10,32 @@ In our experiments, birds are housed in acoustic chambers. These chambers includ
 <figcaption> Figure 1: The environmental system setup </figcaption>
 </figure>
 
-## Table of content
+## Table of contents
 1. Overview
-2. How to access each Raspberri Pi
+2. How to access each Raspberry Pi
 3. How to control the light cycle
 4. The sensor box
 5. The perch-scale system
 
 ## Setup overview
-In the lab, we have two experiment rooms: The `Big recording room` and the `Small recording room`. The `Big recording room` features 21 acoustic chambers, divided into three rows, each controlled by one `environmental system` (a set of Raspberri Pi + Arduino). The `Small recording room` features 12 additional acoustic chambers, divided into `The hive` section - 9 boxes in a 3 by 3 formation, and the `EPhys` (Electro-Physiology) section - 3 boxes stacked on top of each other, designated for birds involved in neuro-physiological experiments. Each of these is controlled by one `environmental system` (the first is specialized to handle the light cycle in 9 boxes instead of 8). 
+In the lab, we have two experiment rooms: The `Big recording room` and the `Small recording room`. The `Big recording room` features 21 acoustic chambers, divided into three rows, each controlled by one `environmental system` (a set of Raspberry Pi + Arduino). The `Small recording room` features 12 additional acoustic chambers, divided into `The hive` section - 9 boxes in a 3 by 3 formation, and the `EPhys` (Electro-Physiology) section - 3 boxes stacked on top of each other, designated for birds involved in neuro-physiological experiments. Each of these is controlled by one `environmental system` (the first is specialized to handle the light cycle in 9 boxes instead of 8). 
 Thus, we have **five** `environmental systems`, each is given its own unique name: `Top Row`, `Middle Row` and `Bottom Row` in the big room, and `The Hive` and `EPhys` in the small room. The control unit of each system is stationed on the communication rack next to the computer that controls the sound recording, from which cables are spread to each one of the acoustic chambers for light control and data acquisition. 
 ### The control unit
+One control unit is comprised of the following items:
+* **Raspberry Pi** - a minicomputer running on Linux operating system, on which we configured the [acoustic chambers environment control](https://github.com/NeuralSyntaxLab/acoustic_chamber_environment_control/tree/main) repository. This minicomputer runs a Python script that controls the light cycle and gathers data from the sensors and perch-scales according to the user's choice.
+* **Arduino UNO** - a microcontroller that handles communication between the Raspberry Pi and the various electronic devices stationed in the acoustic chambers.
+* **Light Cycle Control Box** - A small plastic box built for managing the electronic cables used to handle the lights in each acoustic chamber. This box easily connects to the Arduino and enables spreading the signal (to turn the lights on and off) to up to 8 different acoustic chambers using a specialized communication cable (the white cables) that connects to the light switch of each acoustic chamber and to connectors fixed to the sides of this box. 
+* **The Sensor Box** - A small plastic box containing a light sensor and a DHT (temperature and humidity) sensor that acquires data each second and sends it to the Arduino using a specialized cable.
+* **Perch-Scale System Control Box (Optional)** - A small plastic box built for managing the electronic cables used to gather the data from up to 8 perch-scale devices, each stationed in one acoustic chamber and wired to the control box using a specialized communication cable (the grey cables) and connectors fixed to the sides of this box. 
 
- 
-The system is controlled by a python script running on a Raspberry Pi computer, which is communicating with an Arduino microcontroller that controls light switches, reads sensor data, and sends information back to the Raspberri Pi. 
+Further specifications on each of these components is documented in the [acoustic chambers environmental control](https://github.com/NeuralSyntaxLab/acoustic_chamber_environment_control/tree/main) repository.
+
+## How to access each Raspberry Pi 
+These minicomputers can be operated by simply connecting them to a screen, keyboard, and mouse. But since we don't want 5 screens standing in the communication rack just for that, we access each of these minicomputers remotely from the main computer in each recording room. To do that we use `RealVNC` software.
+
+<img width="82" height="60" alt="image" src="https://github.com/user-attachments/assets/67171396-434b-472f-816b-1adfa12d0598" />
+
+The system is controlled by a Python script running on a Raspberry Pi computer, which is communicating with an Arduino microcontroller that controls light switches, reads sensor data, and sends information back to the Raspberry Pi. 
 
 The Raspberry Pi script:
  * Determines when lights should be turned on/off according to user-defined photoperiod regimes (detailed in [Operations](https://github.com/NeuralSyntaxLab/acoustic_chamber_environment_control/blob/scale_system_yc_version/README.md#operations)) and sends on/off commands to the Arduino.
