@@ -1,11 +1,25 @@
 # Acoustic Chambers Environment Control Guide
 
 Welcome to the NeuralSyntaxLab !
-This guide will give you a brief on how we control the environmental conditions within our experiment rooms.
+Below is a brief guide on how we control the environmental conditions of the birds.
 
-In our experiments birds are housed in acoustic chambers. These chambers include wide spectrum LEDs to mimmick sun light and a fan system to circulate fresh air in the chamber. Seasonal birds, like the canaries we study, are sensitive to the daily cycle of light and dark, the photoperiod, and to its changes as days grow longer in spring and grow shorter in autumn. To mimmick this in the acoustic chambers, we created the environment control and monitoring setup described in this repository. This setup, called *environmental system* and sketched in figure 1, controls the light switch in up to 8 acoustic chambers, monitors the light level, humidity, and temperature in a sentinel chamber, and monitors the weight of up to 8 birds using [in-house built scales](https://github.com/NeuralSyntaxLab/acoustic_chamber_environment_control/blob/scale_system_yc_version/scale_system_documentation/scale_design.md).
-## System overview
-Figure 2 shows the *environmental system*'s functional overview. The system is controlled by a python script running on a Raspberry Pi computer. [This script](https://github.com/NeuralSyntaxLab/acoustic_chamber_environment_control/blob/main/arduino_main.py) communicates with an Arduino microcontroller, which controls light switches, reads sensor data, and sends information back to the Raspberri Pi. 
+In our experiments, birds are housed in acoustic chambers. These chambers include wide spectrum LEDs to mimmick sun light and a fan system to circulate fresh air in the chamber. Seasonal birds, like the canaries we study, are sensitive to the daily cycle of light and dark, the photoperiod, and to its changes as days grow longer in spring and grow shorter in autumn. To mimmick this in the acoustic chambers, we created the environment control and monitoring setup described in this repository. This setup, called *environmental system* and sketched in figure 1, controls the light switch in up to 8 acoustic chambers, monitors the light level, humidity, and temperature in a sentinel chamber, and monitors the weight of up to 8 birds using [in-house built scales](https://github.com/NeuralSyntaxLab/acoustic_chamber_environment_control/blob/scale_system_yc_version/scale_system_documentation/scale_design.md).
+
+<figure>
+<img src = "https://github.com/user-attachments/assets/3f617a45-ea5e-4f6d-8036-1d348ed8e47e" width = "1000" height = "850"> <br>
+<figcaption> Figure 1: The environmental system setup </figcaption>
+</figure>
+
+## Table of content
+1. Overview
+2. How to access each Raspberri Pi
+3. How to control the light cycle
+4. The sensor box
+5. The perch-scale system
+
+## Setup overview
+In the lab, we have two experiment rooms: The `Big Recording Room` and the `Small Recording Room`.
+The system is controlled by a python script running on a Raspberry Pi computer, which is communicating with an Arduino microcontroller that controls light switches, reads sensor data, and sends information back to the Raspberri Pi. 
 
 The Raspberry Pi script:
  * Determines when lights should be turned on/off according to user-defined photoperiod regimes (detailed in [Operations](https://github.com/NeuralSyntaxLab/acoustic_chamber_environment_control/blob/scale_system_yc_version/README.md#operations)) and sends on/off commands to the Arduino.
@@ -13,12 +27,7 @@ The Raspberry Pi script:
  * Receives weight data of birds that are being monitored from the arduino and stores it (also in .csv files).
  * Store data locally and on the [storWIS drive](https://github.com/NeuralSyntaxLab/lab-handbook/wiki/Lab-Operations-and-Procedures#storwis) and/or send the data to the experimenter via Slack or Email.
 
-Our environmental system allows flexibility in determining the photoperiod and its changes across days. Each  *environmental system* is given its unique ID. This allowes running experiments in different light cycles, or experiments on more than 8 acoustic chambers .
-
-<figure>
-<img src = "https://github.com/user-attachments/assets/3f617a45-ea5e-4f6d-8036-1d348ed8e47e" width = "1000" height = "850"> <br>
-<figcaption> Figure 1: The environmental system setup </figcaption>
-</figure>
+Our environmental system allows flexibility in determining the photoperiod and its changes across days. Each  *environmental system* is given its unique ID. This allowes running experiments in different light cycles, or experiments on more than 8 acoustic chambers.
 
 
 
