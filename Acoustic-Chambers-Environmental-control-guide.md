@@ -1,5 +1,3 @@
-# Acoustic Chambers Environment Control Guide
-
 Welcome to the NeuralSyntaxLab !
 Below is a brief guide on how we control the environmental conditions of the birds.
 
