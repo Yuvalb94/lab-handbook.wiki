@@ -11,7 +11,7 @@ There can be a few different uses for this:
 - All computers must be connected to the **same local network** (WIS network, cable or Wi-Fi).
 - **RealVNC Server** installed on the **target computer** (the computer you want to control).
 - **RealVNC Viewer** installed on the **master computer** (the computer you connect from).
-- Valid **user credentials** for the target computer.
+- Valid **user credentials** for the target computer (these are simply the username and password used to log in to the user).
 
 
 ## How to use RealVNC
