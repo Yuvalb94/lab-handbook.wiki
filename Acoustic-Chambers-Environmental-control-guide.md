@@ -50,6 +50,11 @@ All system operations are controlled by a Python script called `control_main.py`
 * Receives weight data of birds that are being monitored using the perch-scale system via the Arduino and saves it locally as a `.csv` file per bird.
 * Send sensor or weight reports to the lab's Slack channel `monitor alerts` upon user-defined configurations. 
 
+Here is what an up-and-running Raspberry Pi will look like when you remotely connect to it:
+
+<img width="936" height="540" alt="image" src="https://github.com/user-attachments/assets/fbf7bb9b-ab66-41da-84e1-ad0050688611" />
+
+
 ### Controlling the light cycle
 The light status in each `environmental system` is handled by a *Trigger Relay Module* - a small, blue device fixed to the side of each acoustic chamber. This module overpasses the manual light switch next to it, allowing us to control the light status by sending a on/off signal. This signal is sent via the Arduino, according to the user-defined instructions embedded in the `control_main.py` script. This way, you can edit the configuration file and determine the light cycle.
 
