@@ -81,6 +81,61 @@ These steps are performed **on the computer you want to access remotely**.
 
 ---
 
+## Special Case: Using RealVNC on a Raspberry Pi
+
+Raspberry Pi computers as configured in out lab, already come with a built-in VNC server, but we still require a few additional checks before RealVNC can be used.
+
+### Step A: Enable RealVNC Server on the Raspberry Pi
+
+On the Raspberry Pi (target computer):
+
+1. Open the **Raspberry Pi menu**
+2. Go to **Preferences → Raspberry Pi Configuration**
+3. Open the **Interfaces** tab
+4. Set **VNC** to **Enabled**
+5. Click **OK**
+6. Reboot the Raspberry Pi if prompted
+
+This starts the RealVNC Server service.
+
+---
+
+### Step B: Confirm RealVNC Server Is Running
+
+After reboot:
+
+- Look for the **VNC icon** in the top-right system tray  
+  OR
+- Run in Terminal:
+
+       systemctl status vncserver-x11-serviced
+
+The service should be shown as **active (running)**.
+
+---
+
+### Step C: Find the Raspberry Pi IP Address
+
+In Terminal on the Raspberry Pi, run:
+
+       hostname -I
+
+The IP address will look like:
+
+       132.77.73.xxx
+
+Use this address in RealVNC Viewer from the master computer.
+
+---
+
+### Step D: User Login Requirements on Raspberry Pi
+
+The Raspberry Pis in our lab use these credentials:
+username: `cohenlab`
+pass: `S0ngCanar1352024!`
+
+---
+
 ## Step 3: Setup on the Master Computer (Client)
 
 These steps are performed **on the computer you are connecting from**.
@@ -89,11 +144,15 @@ These steps are performed **on the computer you are connecting from**.
 2. Open **RealVNC Viewer**
 3. Enter the target computer’s IP address:
 
-       192.168.1.42
+       132.77.73.xxx
 
 4. Press **Enter**
-5. Enter the **username and password** of the target computer
+5. Enter the **username and password** of the target computer (for mac - usually `cohenlab` with the current password, which changes every 6 months - check with other lab members if necessary).
 6. Accept the security warning if shown
+
+* Once connected to a remote session once, you can name this specific computer for later use. 
+The RealVNC desktop in out already configured computers looks like this:
+<img width="612" height="460" alt="image" src="https://github.com/user-attachments/assets/5e5602d7-14cf-4a4f-a993-32be2233caf6" />
 
 ---
 
@@ -105,19 +164,6 @@ Once connected, you will have full desktop access to the target computer and can
 - Perform maintenance without physical access
 
 For best performance, use **wired Ethernet** when possible.
-
----
-
-## Troubleshooting
-
-- **Connection refused**  
-  RealVNC Server may not be running or the IP address is incorrect
-
-- **Computer not reachable**  
-  Ensure both machines are on the same subnet and VPNs are disabled
-
-- **Lag or black screen**  
-  Reduce screen resolution and check network load
 
 ---
 
