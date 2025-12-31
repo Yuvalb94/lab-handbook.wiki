@@ -63,6 +63,8 @@ You must know the **current local IP address** of the computer you want to acces
 
 These steps are performed **on the computer you want to access remotely**.
 
+NOTE: In the computers used in the experimental rooms, these steps are already done. Continue unless there is some issue.
+
 1. Install **RealVNC Server** from https://www.realvnc.com  (if not installed)
 2. Launch **RealVNC Server**
 3. Ensure the server status is **ON / Running**
@@ -72,7 +74,6 @@ These steps are performed **on the computer you want to access remotely**.
 5. Ensure the system firewall allows traffic on **port 5900**
 6. Verify that the user account you will log in with has permission for remote access
 
-* In the computers used in the experimental rooms, these steps are already done
 ---
 
 ## Special Case: Using RealVNC on a Raspberry Pi
