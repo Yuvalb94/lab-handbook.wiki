@@ -65,6 +65,5 @@ To find it:
 * Open the `acoustic_chambers_environment_control` folder on the desktop.
 * Open `config_files` -> `config_file_1.yaml`
 * Follow the instructions on this [guide](https://github.com/NeuralSyntaxLab/acoustic_chamber_environment_control/blob/scale_system_add/README.md#the-light-cycle-only-operation-mode). 
-
-* For simply changing the light cycle in an already-running setup, ignore step 1 (Load Arduino microcontroller...).
-* It is recommended to first read the [config file user manual](https://github.com/NeuralSyntaxLab/acoustic_chamber_environment_control/blob/scale_system_add/config_files/How%20to%20use%20the%20config%20file.md) for better understanding.
+   * For simply changing the light cycle in an already-running setup, ignore step 1 (Load Arduino microcontroller...).
+   * It is recommended to first read the [config file user manual](https://github.com/NeuralSyntaxLab/acoustic_chamber_environment_control/blob/scale_system_add/config_files/How%20to%20use%20the%20config%20file.md) for better understanding.
