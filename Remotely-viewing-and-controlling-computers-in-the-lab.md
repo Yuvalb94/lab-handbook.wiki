@@ -163,19 +163,4 @@ Once connected, you will have full desktop access to the target computer and can
 - Control acquisition or analysis software
 - Perform maintenance without physical access
 
-For best performance, use **wired Ethernet** when possible.
-
----
-
-## Lab Best Practices
-
-- Label machines with **computer name and location**
-- Maintain a shared table:
-
-       Computer Name | Typical IP | Physical Location
-
-- Avoid rebooting acquisition computers during active experiments
-
----
-
-*For static IPs or advanced network configuration, contact lab IT support.*
+*For best performance, use **wired Ethernet** when possible.
