@@ -1,8 +1,8 @@
 # Overview
 In our lab, we use **RealVNC** software to remotely control the computers in our experiment rooms.
 There can be a few different uses for this:
-1. View and control the main computers in charge of the birdsong recordings. It could be either from home (in the next section) or from within the lab (for lazy people).
-2. View and control the Raspberry Pis that are in charge of controlling the light cycle within the cages, and record weight and sensor data.
+1. View and control the main computers in charge of the birdsong recordings. It could be either from home (requires setting up remote login to WIS network from your personal computer) or from within the lab (for lazy people).
+2. View and control all Raspberry Pis that are in charge of controlling the light cycle within the cages and record weight and sensor data, instead of connecting each Raspberry Pi to its own screen. 
 
 *The remote control is done by connecting to a computer's current IP (determined by the internet port it is connected to) - and it must be connected to the Weizmann network. All ports currently used should be already connected, but for adding a new one - contact Arthur the department's IT guy, and tell him the port number you want to add to the network.
 
